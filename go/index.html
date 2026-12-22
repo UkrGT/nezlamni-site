@@ -38,6 +38,18 @@ a:focus-visible{outline:4px solid #FFD500;outline-offset:4px;border-radius:16px}
 .btn b{display:block;font-weight:800;font-size:27px;line-height:1.1}
 footer{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));font-weight:600;font-size:13px;text-shadow:0 1px 3px #0b2350,0 0 6px #0b2350}
 footer a{display:inline-block;padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
+#hint{position:fixed;inset:0;z-index:9;display:none;background:rgba(8,20,50,.82);padding:14px 18px;text-align:center}
+#hint.on{display:block}
+#hint .arr{position:absolute;top:8px;right:20px;width:84px;height:96px;animation:up 1s ease-in-out infinite alternate}
+@keyframes up{to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#hint .arr{animation:none}}
+#hint .box{max-width:380px;margin:112px auto 0;background:#fff;color:#0b2350;border:4px solid #FFD500;border-radius:24px;padding:22px 20px;text-align:left}
+#hint h2{margin:0 0 12px;font-weight:800;font-size:23px;line-height:1.2}
+#hint ol{margin:0 0 14px;padding-left:26px;font-weight:600;font-size:18px;line-height:1.45}
+#hint li{margin:8px 0}
+#hint p{margin:0 0 16px;font-weight:600;font-size:16px;line-height:1.4}
+#hint button{width:100%;min-height:50px;border-radius:16px;font:800 18px Rubik,system-ui,sans-serif;cursor:pointer;color:#0b2350;border:3px solid #0b2350;background:#FFD500}
+#hint button+button{margin-top:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -51,9 +63,47 @@ footer a{display:inline-block;padding:8px 10px;text-decoration:underline;text-un
   </div>
   <footer><a href="../">Про гру</a><a href="../privacy.html">Конфіденційність</a></footer>
 </main>
+<div id="hint" role="dialog" aria-modal="true" aria-labelledby="ht">
+  <svg class="arr" viewBox="0 0 90 96" aria-hidden="true"><path d="M14 90C50 84 64 58 64 20M44 36 64 14 80 40" fill="none" stroke="#FFD500" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="box">
+    <h2 id="ht">Лишився один крок</h2>
+    <p>Цей застосунок не дає відкрити <span id="hs">App Store</span> напряму.</p>
+    <ol><li>Натисни <b>•••</b> вгорі праворуч</li><li>Вибери <b>«Відкрити в браузері»</b></li></ol>
+    <p>Гра в магазині відкриється сама.</p>
+    <button id="hc" type="button">Скопіювати посилання</button>
+    <button id="hx" type="button">Закрити</button>
+  </div>
+</div>
 <script>
+(function(){
+var ua=navigator.userAgent,$=function(i){return document.getElementById(i)},gp=$('gp'),as=$('as');
+var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+/* TikTok, Instagram і Facebook відкривають сайт у власному браузері, який блокує перехід в App Store */
+var inapp=/BytedanceWebview|musical_ly|trill|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
 /* на iPhone та iPad кнопка App Store стоїть першою */
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){var g=document.getElementById('gp');g.parentNode.insertBefore(document.getElementById('as'),g)}
+if(ios)gp.parentNode.insertBefore(as,gp);
+var to=new URLSearchParams(location.search).get('to'),left=false,cur=as;
+function away(){left=true}
+addEventListener('pagehide',away);document.addEventListener('visibilitychange',function(){if(document.hidden)away()});
+if(!inapp){
+  /* сюди потрапляють уже зі звичайного браузера: одразу відкриваємо магазин */
+  if(to==='as'||to==='gp'){history.replaceState(null,'',location.pathname);location.href=(to==='as'?as:gp).href}
+  return;
+}
+function mark(k){history.replaceState(null,'',location.pathname+'?to='+k)}
+function hint(a,name){cur=a;$('hs').textContent=name;left=false;setTimeout(function(){if(!left)$('hint').className='on'},1100)}
+as.addEventListener('click',function(e){
+  mark('as');hint(as,'App Store');
+  if(ios){e.preventDefault();location.href='x-safari-'+location.origin+location.pathname+'?to=as'}
+});
+if(!ios)gp.addEventListener('click',function(){mark('gp');hint(gp,'Play Market')});
+$('hx').onclick=function(){$('hint').className=''};
+$('hc').onclick=function(){
+  var b=this,ok=function(){b.textContent='Скопійовано. Встав у Safari чи Chrome'};
+  function old(){var t=document.createElement('textarea');t.value=cur.href;document.body.appendChild(t);t.select();t.setSelectionRange(0,999);var r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();if(r)ok();else b.textContent=cur.href}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(cur.href).then(ok,old);else old();
+};
+})();
 </script>
 </body>
 </html>
