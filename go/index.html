@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Незламні — завантажити гру</title>
+<meta name="description" content="Перша українська мобільна гра-біганка. Завантажуй у Google Play та App Store, новини в Telegram.">
+<meta name="theme-color" content="#3a7fd8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Незламні — українська гра-біганка">
+<meta property="og:description" content="Завантажуй у Google Play та App Store. Новини гри в Telegram.">
+<meta property="og:url" content="https://ukrgt.github.io/nezlamni-site/go/">
+<meta property="og:image" content="https://ukrgt.github.io/nezlamni-site/go/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:#5b9fe6 url(bg-blur.jpg) center/cover fixed}
+main{position:relative;width:100%;max-width:520px;min-height:100vh;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;align-items:center;
+  padding:max(5vh,28px) 22px 34vh;background:url(bg.jpg) center bottom/cover no-repeat;text-align:center}
+@media(min-width:521px){main{box-shadow:0 0 60px rgba(11,35,80,.45)}}
+h1{margin:0;width:100%;max-width:400px}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 12px rgba(11,35,80,.35))}
+.tag{margin:12px 0 0;font-weight:800;font-size:19px;line-height:1.25;text-shadow:0 2px 0 #0b2350,0 0 8px rgba(11,35,80,.9),0 0 3px #0b2350}
+.links{width:100%;max-width:330px;margin-top:max(3.5vh,20px);display:flex;flex-direction:column;align-items:center;gap:14px}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+a:active{transform:scale(.96)}
+a:focus-visible{outline:4px solid #FFD500;outline-offset:4px;border-radius:16px}
+.store img{display:block;height:78px;width:auto;filter:drop-shadow(0 6px 8px rgba(11,35,80,.35))}
+.tg{width:264px;min-height:78px;display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:18px;background:#FFD500;color:#0b2350;border:4px solid #0b2350;box-shadow:0 6px 0 #0b2350,0 14px 18px rgba(11,35,80,.3);text-align:left}
+.tg:active{transform:translateY(5px);box-shadow:0 1px 0 #0b2350}
+.tg svg{flex:none;width:36px;height:36px}
+.tg b{display:block;font-weight:800;font-size:23px;line-height:1.1}
+.tg span{display:block;margin-top:3px;font-weight:600;font-size:14px;line-height:1.2}
+footer{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));font-weight:600;font-size:13px;text-shadow:0 1px 3px #0b2350,0 0 6px #0b2350}
+footer a{display:inline-block;padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="logo.webp" width="900" height="223" alt="Незламні"></h1>
+  <p class="tag">Перша українська мобільна <span style="white-space:nowrap">гра-біганка</span></p>
+  <div class="links">
+    <a class="store" id="gp" href="https://play.google.com/store/apps/details?id=ua.nezlamnyi.game"><img src="googleplay.png" alt="Завантажити в Google Play"></a>
+    <a class="store" id="as" href="https://apps.apple.com/ua/app/id6843084354"><img src="appstore.svg" alt="Завантажити в App Store"></a>
+    <a class="tg" href="https://t.me/nezlamnigames">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16.5 33 4 27.5 31 17.5 24 13 29.5 11.5 20.5 26 9.5 8.5 19.5Z" fill="#0b2350"/></svg>
+      <div><b>Telegram</b><span>Новини, анонси та чат</span></div>
+    </a>
+  </div>
+  <footer><a href="../">Про гру</a><a href="../privacy.html">Конфіденційність</a></footer>
+</main>
+<script>
+/* на iPhone та iPad кнопка App Store стоїть першою */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){var g=document.getElementById('gp');g.parentNode.insertBefore(document.getElementById('as'),g)}
+</script>
+</body>
+</html>
