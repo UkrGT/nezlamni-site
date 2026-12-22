@@ -26,16 +26,16 @@ main{position:relative;width:100%;max-width:520px;min-height:100vh;min-height:10
 h1{margin:0;width:100%;max-width:400px}
 h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 12px rgba(11,35,80,.35))}
 .tag{margin:12px 0 0;font-weight:800;font-size:19px;line-height:1.25;text-shadow:0 2px 0 #0b2350,0 0 8px rgba(11,35,80,.9),0 0 3px #0b2350}
-.links{width:100%;max-width:330px;margin-top:max(3.5vh,20px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.links{width:100%;max-width:300px;margin-top:max(3.5vh,20px);display:flex;flex-direction:column;align-items:center;gap:18px}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 a:active{transform:scale(.96)}
 a:focus-visible{outline:4px solid #FFD500;outline-offset:4px;border-radius:16px}
-.store img{display:block;height:78px;width:auto;filter:drop-shadow(0 6px 8px rgba(11,35,80,.35))}
-.tg{width:264px;min-height:78px;display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:18px;background:#FFD500;color:#0b2350;border:4px solid #0b2350;box-shadow:0 6px 0 #0b2350,0 14px 18px rgba(11,35,80,.3);text-align:left}
-.tg:active{transform:translateY(5px);box-shadow:0 1px 0 #0b2350}
-.tg svg{flex:none;width:36px;height:36px}
-.tg b{display:block;font-weight:800;font-size:23px;line-height:1.1}
-.tg span{display:block;margin-top:3px;font-weight:600;font-size:14px;line-height:1.2}
+.btn{width:100%;height:82px;display:flex;align-items:center;gap:16px;padding:0 16px 0 12px;border-radius:20px;background:#FFD500;color:#0b2350;border:4px solid #0b2350;box-shadow:0 6px 0 #0b2350,0 14px 18px rgba(11,35,80,.3);text-align:left}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0b2350}
+.btn i{flex:none;width:54px;height:54px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center}
+.btn svg{display:block;width:36px;height:36px}
+.btn span{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.btn b{display:block;font-weight:800;font-size:27px;line-height:1.1}
 footer{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));font-weight:600;font-size:13px;text-shadow:0 1px 3px #0b2350,0 0 6px #0b2350}
 footer a{display:inline-block;padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -45,12 +45,9 @@ footer a{display:inline-block;padding:8px 10px;text-decoration:underline;text-un
   <h1><img src="logo.webp" width="900" height="223" alt="Незламні"></h1>
   <p class="tag">Перша українська мобільна <span style="white-space:nowrap">гра-біганка</span></p>
   <div class="links">
-    <a class="store" id="gp" href="https://play.google.com/store/apps/details?id=ua.nezlamnyi.game"><img src="googleplay.png" alt="Завантажити в Google Play"></a>
-    <a class="store" id="as" href="https://apps.apple.com/ua/app/id6843084354"><img src="appstore.svg" alt="Завантажити в App Store"></a>
-    <a class="tg" href="https://t.me/nezlamnigames">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16.5 33 4 27.5 31 17.5 24 13 29.5 11.5 20.5 26 9.5 8.5 19.5Z" fill="#0b2350"/></svg>
-      <div><b>Telegram</b><span>Новини, анонси та чат</span></div>
-    </a>
+    <a class="btn" id="gp" href="https://play.google.com/store/apps/details?id=ua.nezlamnyi.game"><i><svg viewBox="11.5 8 34 37" aria-hidden="true"><path fill="#eb3131" d="m27.622 25.899-14.194 15.066c5.34e-4 0.0031 0.0016 0.0057 0.0021 0.0089 0.43532 1.636 1.9296 2.8406 3.703 2.8406 0.70892 0 1.3745-0.19166 1.9453-0.52812l0.04533-0.02656 15.978-9.22-7.479-8.141"/><path fill="#f6b60b" d="m41.983 23.334-0.0136-0.0093-6.8982-3.999-7.7717 6.9156 7.7987 7.7977 6.8618-3.9592c1.203-0.64945 2.0197-1.9177 2.0197-3.3802 0-1.452-0.80571-2.7139-1.9968-3.3655"/><path fill="#5778c5" d="m13.426 12.37c-0.08533 0.31466-0.13018 0.64425-0.13018 0.98651v26.623c0 0.34162 0.04432 0.67233 0.13072 0.98587l14.684-14.681-14.684-13.914"/><path fill="#3bad49" d="m27.727 26.668 7.3473-7.3451-15.96-9.2534c-0.58012-0.34746-1.2572-0.54799-1.9817-0.54799-1.7734 0-3.2697 1.2068-3.7051 2.8447-5.34e-4 0.0016-5.34e-4 0.0027-5.34e-4 0.0041l14.3 14.298"/></svg></i><div><span>Завантажити в</span><b>Play Market</b></div></a>
+    <a class="btn" id="as" href="https://apps.apple.com/ua/app/id6843084354"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></i><div><span>Завантажити в</span><b>App Store</b></div></a>
+    <a class="btn" id="tg" href="https://t.me/nezlamnigames"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></i><div><span>Перейти в</span><b>Телеграм</b></div></a>
   </div>
   <footer><a href="../">Про гру</a><a href="../privacy.html">Конфіденційність</a></footer>
 </main>
